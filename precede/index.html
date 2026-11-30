@@ -44,6 +44,9 @@
       .combined-table td.best { font-weight: 700; color: #182b36; }
       .combined-table .grp { text-align: center; border-bottom: 1px solid #c9d3d8; }
       .results-table td.best { font-weight: 700; }
+      .replay-figure { margin: 18px 0 10px; }
+      .replay-figure .research-media { padding-bottom: 20px; }
+      .replay-figure .research-media .media-credit { top: auto; bottom: 0; font-size: 11px; }
       .planar-figure { margin-top: 18px; }
       .planar-figure .research-media { padding-bottom: 20px; }
       .planar-figure .research-media .media-credit { top: auto; bottom: 0; font-size: 11px; }
@@ -90,7 +93,7 @@
         <h2 id="abstract-heading">Core contributions</h2>
         <div class="abstract-content"><p class="contrib-lead">Every crossing path is a small negotiation over who passes first. PRECEDE makes that decision explicit, and keeps it.</p></div>
         <figure class="diagram teaser-figure">
-          <img draggable="false" src="static/images/precede-teaser.jpg?v=20261129" width="2400" height="1343" alt="Figure 1: (a) schematic of two conflict points with precedence edges and the asymmetric hard-braking rates; (b) a CARLA chase-camera view on a curving single-track road with the precedence graph overlaid; (c) the wheeled robot among pedestrians with its path overlaid; (d) the scale of the CARLA evaluation">
+          <img draggable="false" src="static/images/precede-teaser.jpg?v=20261130" width="2400" height="1343" alt="Figure 1: (a) schematic of two conflict points with precedence edges and the asymmetric hard-braking rates; (b) a CARLA chase-camera view on a curving single-track road with the precedence graph overlaid; (c) the wheeled robot among pedestrians with its path overlaid; (d) the scale of the CARLA evaluation">
           <figcaption><strong>Figure 1. Who passes first.</strong> (a) At each conflict point the ego and a road user settle who passes first; <i>p<sub>j</sub></i> is the probability that the ego does. In 2,432 recorded crossings, a vehicle going first made the yielding pedestrian or cyclist brake hard in 14.0% of conflicts; the reverse happened in 1.0%. (b) A logged closed-loop CARLA episode on a curving single-track road: the ego waits for pedestrians and a cyclist (blue), while the oncoming van, hidden by the building, waits for the ego (red, dashed). (c) Mapless deployment on a wheeled robot running the planar form of the controller; the overlay is drawn on the photograph. (d) Scale of the CARLA evaluation.</figcaption>
         </figure>
         <div class="contrib-grid">
@@ -167,6 +170,14 @@
     <section class="section pale" id="mapless" aria-labelledby="mapless-heading">
       <div class="wide-container">
         <div class="section-heading"><p class="eyebrow">Mapless CARLA evaluation</p><h2 id="mapless-heading">Hard braking imposed on surrounding road users</h2><p>The ego gets a reference path and its own perception, without an HD map. Pedestrians, cyclists, cars, vans, trucks and buses react to the ego and give way to each other. The endpoint is the number of road users the ego forces to brake hard: at least twice their class reference deceleration, before the ego has passed.</p></div>
+        <div class="section-heading gallery-heading"><p class="eyebrow">Regulated traffic replayed from recordings</p><h2>Roundabouts and unprotected left turns from rounD and inD</h2><p>The recording sites' own road maps are loaded into CARLA, and the ego takes the place of one recorded car. Every other road user starts on its recorded trajectory, with its real size and class, and switches to a reactive model only when the ego, or a road user that has already reacted, would come into conflict with it; from then on it never runs ahead of its recorded position. The set holds 42 roundabout entries among cars, vans, trucks and buses, and 27 left turns across oncoming vehicles, pedestrians and cyclists.</p></div>
+        <figure class="diagram replay-figure">
+          <img draggable="false" src="static/images/precede-replay.jpg?v=20261130" width="2400" height="1247" loading="lazy" alt="Closed-loop CARLA runs drawn over drone images of a roundabout and an intersection for CBF-QP, PDM-Lite and PRECEDE: at the roundabout the two baselines each force a circulating vehicle to brake hard while PRECEDE merges behind a truck; at the left turn the baselines force two pedestrians to brake hard while PRECEDE waits">
+          <figcaption><strong>Figure 4. Replayed traffic.</strong> Closed-loop CARLA runs drawn over the drone images of the recording sites (<a href="https://www.levelxdata.com/round-dataset">rounD</a> and <a href="https://www.levelxdata.com/ind-dataset">inD</a> datasets), one time per row. Top: entering a two-lane roundabout, CBF-QP and PDM-Lite† force a circulating van and a truck with trailer to brake hard, and PRECEDE merges behind the truck without forcing any. Bottom: at a left turn, both baselines force two pedestrians to brake hard; PRECEDE waits for them and reaches the goal after 28.8&nbsp;s, against 11.1&nbsp;s for CBF-QP.</figcaption>
+        </figure>
+        <p class="pair-note">These are single scenes. Across all 69, no method differs significantly in forced hard brakes; PRECEDE completes every roundabout entry and 96% of the left turns without a collision, and stands still least at the roundabouts. Where priority rules already settle the order, a precedence model has little to add; it pays off where the order is open, as on the crowded streets below. The statistics are in the paper.</p>
+
+        <h3 class="gallery-heading">Crowded streets with scripted road users</h3>
         <p class="pair-note">Each comparison plays CBF-QP, BehaviorAgent†, APF and PRECEDE on one clock. Edges join the ego to road users whose paths cross its route (red: ego expected first); thick rings mark forced hard brakes and thin rings the class.</p>
 
 
@@ -246,6 +257,7 @@
       <div class="wide-container">
         <div class="section-heading"><p class="eyebrow">Safety-critical events in closed loop</p><h2 id="safety-heading">Occlusion, cut-ins, cyclists, emergency stops and reversals</h2><p>Six hazard families adapted from SOTIF test cases: occluded pedestrians, cut-ins, cyclists entering the lane, emergency stops, pedestrians turning back and a stopped bus. Each hazard starts at a set time-to-arrival and reacts once it sees the ego.</p></div>
         <p class="pair-note">104 scenes, 16 methods, ground truth with occlusion. PRECEDE completes every scene without a collision, with braking comparable to the baselines; per-family results are in the paper.</p>
+        <p class="pair-note"><b>Adversarial cut-in.</b> In 24 further scenes a parked car pulls out when the ego is 1.4–2.2&nbsp;s away and neither aborts nor yields, so only the shared safety filter can prevent contact. PRECEDE has no collision or near miss; in 16 of the 24 episodes the filter lowered the speed PRECEDE had committed to, which is the separation the method relies on. CBF-QP touched the car once. PRECEDE forces the fewest hard brakes on the surrounding pedestrians and cyclists (0.42 per episode against 0.46–1.04; not significant with 24 scenes).</p>
 
 
         <h3 class="gallery-heading">S3 · Cyclist entering the lane</h3>
