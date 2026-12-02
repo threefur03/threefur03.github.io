@@ -61,6 +61,8 @@
       .figure-one .research-media .media-credit { bottom: 0; }
       .teaser-figure { margin: 20px 0 6px; padding: 18px 18px 4px; }
       .teaser-figure figcaption { max-width: 1060px; }
+      .scene-figure { max-width: 760px; margin-left: auto; margin-right: auto; }
+      .scene-figure figcaption { max-width: 760px; }
       .teaser-figure .media-credit { top: auto; bottom: 5px; font-size: 11px; }
       .contrib-lead { font-size: 18px; line-height: 1.6; color: #182b36; max-width: 960px; }
       .contrib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 26px; }
@@ -99,9 +101,9 @@
       <div class="wide-container">
         <h2 id="abstract-heading">Core contributions</h2>
         <div class="abstract-content"><p class="contrib-lead">Every crossing path is a small negotiation over who passes first. PRECEDE makes that decision explicit, and keeps it.</p></div>
-        <figure class="diagram teaser-figure">
-          <img draggable="false" src="static/images/precede-teaser.jpg?v=20261130" width="2400" height="1343" alt="Figure 1: (a) schematic of two conflict points with precedence edges and the asymmetric hard-braking rates; (b) a CARLA chase-camera view on a curving single-track road with the precedence graph overlaid; (c) the wheeled robot among pedestrians with its path overlaid; (d) the scale of the CARLA evaluation">
-          <figcaption><strong>Figure 1. Who passes first.</strong> (a) At each conflict point the ego and a road user settle who passes first; <i>p<sub>j</sub></i> is the probability that the ego does. In 2,432 recorded crossings, a vehicle going first made the yielding pedestrian or cyclist brake hard in 14.0% of conflicts; the reverse happened in 1.0%. (b) A logged closed-loop CARLA episode on a curving single-track road: the ego waits for pedestrians and a cyclist (blue), while the oncoming van, hidden by the building, waits for the ego (red, dashed). (c) Mapless deployment on a wheeled robot running the planar form of the controller; the overlay is drawn on the photograph. (d) Scale of the CARLA evaluation.</figcaption>
+        <figure class="diagram teaser-figure scene-figure">
+          <img draggable="false" src="static/images/precede-scene.png?v=20261202" width="2400" height="1413" alt="Figure 1: a top-down street scene; the ego car has only a reference path and meets a pedestrian stepping out between parked cars, a cyclist hidden by a building corner and an oncoming van passing a loading van; each crossing point is marked with a question mark. Below, a bar chart: in recorded crossings a vehicle going first makes the yielding pedestrian or cyclist brake hard in 14.0% of conflicts, against 1.0% in the reverse case.">
+          <figcaption><strong>Figure 1. Who passes first?</strong> With only a reference path, the ego must settle who passes first at each crossing point: with a pedestrian stepping out between parked cars, a cyclist hidden by a building corner, and an oncoming van that has to pass a loading van through the ego&rsquo;s lane. Bottom: in 2,432 recorded crossings, the cost of a vehicle going first falls on the pedestrian or cyclist who yields.</figcaption>
         </figure>
         <div class="contrib-grid">
           <div class="contrib-card"><p class="contrib-tag">1 · Graph</p><h3>Precedence graph</h3><p>One edge per road user whose path crosses the ego's route, with a calibrated probability that the ego passes first. In recorded traffic, a vehicle going first makes the pedestrian or cyclist brake hard in 14.0% of conflicts; the reverse happens in 1.0%.</p></div>
